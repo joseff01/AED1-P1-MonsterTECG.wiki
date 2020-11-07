@@ -64,6 +64,22 @@ El Stack es una implementación de la estructura de datos llamado Pila, en el cu
 
 ***
 ### **Algoritmos Desarrollados**
+* **Main**:
+La clase Main, como su nombre indica, es la clase principal que inicia el programa. Esta clase al ser ejecutada, por medio del método main, crea un JPanel principal que contiene dos botones, uno para crear una partida y otro para unirse a una partida creada. 
+El funcionamiento de ambos botones se da a partir de dos subclases que se crean dentro del método main, ambas subclases implementan el ActionListener y se le añaden a los botones. 
+Al presionar el  botón que crea la partida, llamado hostGameButton, este activa el action listener implementado y crea una nueva instancia de la clase HostMenu y despliega en la pantalla del jugador dos JLabel con el texto “ip” y  “socket”.  
+Por otra parte,al  presionar el botón de unirse a la partida, este crea una nueva instancia de la clase JoinMenu y despliega en la pantalla del jugador un JLabel con dos textfields. Los textfields le permiten al jugador ingresar el ip y el socket requerido para iniciar el juego.
+Además, al presionar el botón también se crea otro JButton que al ser presionado verifica que la información ingresada concuerde con la información del “host” del juego, si se cumple estos requisitos, se le asigna un socket al jugador y un ip, en conjunto con el flag que indica si es el jugador o el host. 
+
+* **HosMenu**
+Cuando el usuario presiona el botón hostGameButton, la clase HostMenu se ejecuta, al activarse, esta clase muestra en la pantalla del jugador el ip y el socket del jugador host. 
+La clase emplea dos métodos: HostMenu y setListenSocket.
+A través de setListenSocket, se verifica el que el socket que se va a implementar no existe previamente, si esto sucede entonces se devuelve el socket del host, si esto no sucede se le agrega uno al número y se le asigna nuevamente. 
+HostMenu es el método constructor y crea un thread que está a la espera de que otro jugador se una a la partida.Cuando esto sucede se activa la clase GamePlayMenu. 
+
+* **GameplayMenu**
+Al ejecutar esta clase, se crea un nuevo JPanel donde suceden los eventos principales del juego. El panel contiene esencialmente dos botones, uno que se utiliza para enviar la información al otro jugador y otro que se emplea para observar los eventos sucedidos durante la partida. Además, al inicio de la partida se despliegan cuatro cartas que conforman la mano del jugador. Estas cartas también son botones. 
+
 
 
 ***
