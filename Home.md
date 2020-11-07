@@ -100,4 +100,10 @@ Al ejecutar esta clase, se crea un nuevo JPanel donde suceden los eventos princi
 
 * Se recomienda siempre hace un plan de implementación del proyecto, en donde se plantea todo lo que se va a hacer desde antes, así como los roles principales de los integrantes y lo que se van a dedicar principalmente. Esto ayuda a la organización y a la agilización del desarrollo del trabajo, ya que si no se organiza, puede llevar a malentendidos donde algunos integrantes creen que algo se va a hacer de una manera, la cual la otra persona no la está haciendo, por lo que lleva a incompatibilidades y que, en algunos casos, pedazos grandes de código se tengan que volver a hacer para que sean servibles.
 
-* 
+
+
+***
+
+### **Anexos**:
+
+* [Azure DevOps Link](https://dev.azure.com/JoseAntonioInc/AED1-P1-MonsterTECG/_sprints/backlog/AED1-P1-MonsterTECG%20Team/AED1-P1-MonsterTECG/Build%203)
