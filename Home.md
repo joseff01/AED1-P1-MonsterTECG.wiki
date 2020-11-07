@@ -1,9 +1,13 @@
+***
 ![](https://i.imgur.com/9NtsTNP.png)
 ***
-**Proyecto #1**
+# **Proyecto #1**
+
 Ingeniería en Computadores 
+
 CE-1103: Algoritmos y Estructuras de Datos 
-Profesor: Jose Isaac Ramirez
+
+Profesor: Jose Isaac Ramírez
  
 Integrantes:
 Jose Antonio Retana Corrales 2020144743
@@ -17,7 +21,7 @@ Grupo: 2
 ***
 
 
-**Descripción del Problema**
+### **Descripción del Problema**
 
 Se debe desarrollar un juego de cartas de invocación de monstruos, el cual va a tener una modalidad 1v1 donde cada jugador va a tener un deck de cartas que puede invocar para pelear contra el deck del contrincante, ganando el que logre bajar la vida del oponente en su totalidad.
 Para que ocurra una batalla deben existir dos instancias de la aplicación, donde se conecten por medio de sockets y usando el protocolo json con Jackson para compartir información entre ellos.
@@ -28,8 +32,56 @@ Ambos jugadores empiezan con 1000 puntos de vida y con 250 de mana. El mana sirv
 Deben haber tres tipo de cartas:
 * Cartas de Esbirros: Tienen una puntuación de ataque y de costo de mana.
 * Cartas de Secretos: Esperan a que cierto evento se active para que tomen efecto.
-* Hechizos: Cartas que causan efectos especiales. Entre estos deben estar las cartas: congelar, curar, poder supremo, robar carta, 
+* Hechizos: Cartas que causan efectos especiales. Entre estos deben estar las cartas: congelar, curar, poder supremo y robar carta.
+
+
+***
+
+### **Diagrama de Clases**
 
 
 ![](https://cdn.discordapp.com/attachments/685192648839004220/774472824357912606/Diagrama_MOnster.png)
 
+
+***
+
+### **Estructuras de Datos Desarrolladas:**
+
+*  **SingleList**:
+El SingleList es una lista enlazada, la cual consiste de una secuencia de nodos, las cuales guardan la referencia al nodo siguiente y el valor que se desea guardar en él. Los nodos son implementados en la clase SingleNode. SingleList y SingleNode implementan la función de java de Generics para que cualquier tipo de clase que se le ingrese se pueda guardar en él.
+Se realizan funciones que: se fijan si la lista está vacía, que devuelve el largo de la lista, que agrega, elimina, o retorna el primer o ultimo valor de la lista, que devuelva, ingrese o elimine un valor en una posición determinada y que despliegan la lista en la consola.
+
+*  **DoubleList**:
+El DoubleList es una lista doblemente enlazada, la cual es muy similar en funcionamiento que la SingleList, solo que ahora los nodos que se utilizan no solo tienen la referencia al nodo siguiente de la lista, sino que también lo tienen para la referencia previa. Para implementar estos nuevos nodos se creó la clase DoubleNode. De igual manera que en SingleList, se utilizan Generics para poder almacenar cualquier tipo de datos en la lista.
+Las funciones implementadas son iguales a las de SingleList en funcionamiento, pero con una diferente implementación para tomar en cuenta los valores previos que ahora tienen los nodos. Esta lista es utilizada principalmente para que se almacenen los Strings del log de movimientos y jugadas.
+
+*  **DoubleCircularList**:
+El DoubleCircularList es una lista circular doblemente enlazada. Al ser ahora la lista circular, el primer valor de la lista tiene como referencia previa al último valor de la lista, y este mismo último valor, tiene como referencia siguiente al primer elemento, efectivamente uniendo ambos finales de la lista, lo cual nos permite tener un acceso rápido al final de esta. Ya que los nodos son virtualmente los mismos solo que con un cambio de implementación, se utilizan los mismos nodos que en DoubleList, los DoubleNodes. Esta clase implementa varios nuevos métodos, los cuales verifican o eliminan un valor de la lista, si es que lo logra encontrar. Esta lista fue la más utilizada por su versatilidad y por estos métodos extra creados, los cuales fueron muy útiles. Este método es utilizado principalmente para guardar las manos de los jugadores y sus respectivas cartas.
+
+*  **Stack**:
+El Stack es una implementación de la estructura de datos llamado Pila, en el cual sea almacenan los datos de manera que los últimos en entrar en esta, son los primeros en salir. Las principales que esta ejecuta son, devolver, eliminar y devolver, o meter un valor en la última posición de la lista.Esta estructura se implementa principalmente para los deck de los jugadores, ya que las cartas de los deck pueden ser recuperadas y eliminadas por esta, para que sean almacenadas en la mano del jugador.
+
+
+***
+### **Algoritmos Desarrollados**
+
+
+***
+
+### **Lecciones Aprendidas**
+
+* Se tuvo dificultad inicialmente implementando la comunicación inicial y el sistema de turnos en el programa, ya que no se tenía muy claro la forma correcta en la que se debía implementar los sockets en combinación con Jackson, lo cual llevó a múltiples errores que causaron un retraso en los planes de implementación planteados. Se recomienda que en un futuro se investigue mejor el funcionamiento de lo que se quiere implementar antes de empezar, ya que a veces es más difícil arreglar un error, que hacerlo bien desde el principio.
+
+* Se recomienda utilizar clases abstractas para delimitar familias de objetos que se ocupan almacenar juntas, como lo son las cartas, de las cuales hay muchos tipo con distintos parámetros y condiciones, pero ya que estas son extensiones de un ismo tipo de objeto, es posible almacenarlos todos juntos en las estructuras de datos desarrolladas. Estos también facilitan el acceso parámetros y métodos que todos estos tipos de objetos tienen en común.
+
+* Se tuvo problemas tratando de serializar algunos objetos utilizando la biblioteca Jackson, lo cual llevó a que se crearan objetos específicos los cuales sí se sabían serializar para que se pudieran transmitir y almacenar. Este proceso demoró la implementación de múltiples features, por lo que se recomienda saber utilizar la librería Jackson bien, investigando más sobre cómo es que se utiliza esta librería, para saber serializar bien los objetos y reducir la probabilidad de que ocurran errores.
+
+* Ocurrieron varios errores generados al hacer merge con GitHub de dos versiones que ambos integrantes crearon, donde no se lidió correctamente con los conflictos generados, lo cual llevó a que varias veces grandes pedazos de código dejaran de funcionar de maneras muy sutiles, lo cual hizo que se tomara una gran cantidad de tiempo en arreglar para que funcione correctamente. Se recomienda siempre tener cuidado al combinar distintas instancias del código en GitHub y tomarse su tiempo en solucionar los conflictos correctamente para evitar futuros errores.
+
+* Al implementar las trap cards (cartas secreto), se notó que varias de estas no se pensaron a futuro en cómo implementarlas, ya que los sistemas creados para la comunicación entre instancias no eran muy viables para que funcionen efectos ambiciosos que estas cartas efectuaban, lo cual llevó a que algunas de estas tomaran una gran cantidad de tiempo en implementarse, atrasando el avance del proyecto. Por esto se recomienda siempre pensar a futuro todas las clases y métodos que se crean, ya que esto puede llevar a problemas imprevistos en el futuro.
+
+* Falta de comunicación en el funcionamiento de varias clases, funciones o métodos creadas por personas distintas puede llevar a confusiones y errores generados por no saber como funcionan estos bien. Por esto se recomienda que siempre exista una red de comunicación entre los integrantes, donde se informe constantemente entre todos el funcionamiento de todo lo implementado. También se recomienda que lo implementado sea lo más legible y ordenado posible, esto para que si ocurra que se tiene que utilizar un método o clase de otra persona, que esta pueda deducir fácilmente como este funciona.
+
+* Se recomienda siempre hace un plan de implementación del proyecto, en donde se plantea todo lo que se va a hacer desde antes, así como los roles principales de los integrantes y lo que se van a dedicar principalmente. Esto ayuda a la organización y a la agilización del desarrollo del trabajo, ya que si no se organiza, puede llevar a malentendidos donde algunos integrantes creen que algo se va a hacer de una manera, la cual la otra persona no la está haciendo, por lo que lleva a incompatibilidades y que, en algunos casos, pedazos grandes de código se tengan que volver a hacer para que sean servibles.
+
+* 
