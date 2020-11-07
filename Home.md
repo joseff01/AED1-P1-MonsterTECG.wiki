@@ -64,22 +64,42 @@ El Stack es una implementación de la estructura de datos llamado Pila, en el cu
 
 ***
 ### **Algoritmos Desarrollados**
-* **Main**:
+**Main**:
 La clase Main, como su nombre indica, es la clase principal que inicia el programa. Esta clase al ser ejecutada, por medio del método main, crea un JPanel principal que contiene dos botones, uno para crear una partida y otro para unirse a una partida creada. 
 El funcionamiento de ambos botones se da a partir de dos subclases que se crean dentro del método main, ambas subclases implementan el ActionListener y se le añaden a los botones. 
 Al presionar el  botón que crea la partida, llamado hostGameButton, este activa el action listener implementado y crea una nueva instancia de la clase HostMenu y despliega en la pantalla del jugador dos JLabel con el texto “ip” y  “socket”.  
 Por otra parte,al  presionar el botón de unirse a la partida, este crea una nueva instancia de la clase JoinMenu y despliega en la pantalla del jugador un JLabel con dos textfields. Los textfields le permiten al jugador ingresar el ip y el socket requerido para iniciar el juego.
 Además, al presionar el botón también se crea otro JButton que al ser presionado verifica que la información ingresada concuerde con la información del “host” del juego, si se cumple estos requisitos, se le asigna un socket al jugador y un ip, en conjunto con el flag que indica si es el jugador o el host. 
 
-* **HosMenu**
+**HosMenu**
 Cuando el usuario presiona el botón hostGameButton, la clase HostMenu se ejecuta, al activarse, esta clase muestra en la pantalla del jugador el ip y el socket del jugador host. 
 La clase emplea dos métodos: HostMenu y setListenSocket.
 A través de setListenSocket, se verifica el que el socket que se va a implementar no existe previamente, si esto sucede entonces se devuelve el socket del host, si esto no sucede se le agrega uno al número y se le asigna nuevamente. 
 HostMenu es el método constructor y crea un thread que está a la espera de que otro jugador se una a la partida.Cuando esto sucede se activa la clase GamePlayMenu. 
 
-* **GameplayMenu**
+**GameplayMenu**
 Al ejecutar esta clase, se crea un nuevo JPanel donde suceden los eventos principales del juego. El panel contiene esencialmente dos botones, uno que se utiliza para enviar la información al otro jugador y otro que se emplea para observar los eventos sucedidos durante la partida. Además, al inicio de la partida se despliegan cuatro cartas que conforman la mano del jugador. Estas cartas también son botones. 
+La información de las cartas que se muestran en el panel están almacenadas en formato de Jsons por lo que se emplea la librera scanner, ya que, por medio de esta, es posible leer los Jsons linea por linea y con un ObjectMapper de Jackson es posible pasarlos a objetos. Estas cartas se añaden a una lista con todas las cartas del jugador, luego se añaden al deck y por último se emplea el método displayMyHand para agregar las  últimas cuatro cartas del deck a la mano del jugador.
 
+A cada carta se le implementa un actionlistener, que al ser presionado despliegan la imagen grande de la carta y crea otros dos botones más, “useButton” y “back”. Al presionar useButton se envía un mensaje Json con los eventos sucedidos durante la partida. Este mensaje será luego recibido por la clase WatingState.  Además, se muestra en el panel del juego las acciones realizadas por el jugador. En el caso de que se presione back, se oculta la imagen grande de la carta presionada y se esconden los botones back y useButton. 
+
+Para finalizar el turno se presiona el botón FinishTurn, el cual, al ser presionado se crea una nueva instancia de waiting state y se envía el socket del jugador y el mensaje a la clase WatingState. 
+
+**WatingState**
+Al ser creada la instancia de esta clase, se crea un thread que está a la espera de recibir un mensaje Json del oponente. Si esto sucede, identifica que tipo de mensaje es y de acuerdo con esto despliega en la pantalla del jugador las cartas que se utilizaron y el efecto que tienen. El efecto y el tipo de carta no se muestra en el caso de que sea una trap Card. 
+
+**Bar**
+
+Está clase se emplea principalmente para desplegar las barras de vida y mana, presentes en el menú principal. El constructor de la clase recibe dos flags y un objeto de tipo GamepayMenu. De acuerdo con la flag de tipo, se crean barras de mana o de vida y de acuerdo con my, se definen si las barras son del jugador o del contrincante. 
+
+Además, esta clase también contiene los métodos que afectan la apariencia y las características de la barra. Por lo que existen cuatro métodos, para reducir la vida, para reducir el maná, para aumentar la vida y para aumentar el maná. 
+
+El método de disminuir vida siempre valida que el daño hecho sea menor a la vida que tiene el jugador, si el daño efectuado es mayor a la vida del jugador el jugador afectado pierde y el que no es afectado gana. Cuando sucede lo anterior se le envía un mensaje a la clase WatingState, y se crea una nueva instancia de WatingState. Además, se despliega un nuevo label sobre el panel.El nuevo label creado porta un mensaje de ganar o perder dependiendo del jugador que haya ganado o perdido. Al desplegarse este Label, también se crea un botón, que al ser presionado cierra el juego. 
+
+**Card**
+Card es una clase abstracta,la cual es implementada por todas las cartas del juego, con el propósito de que todas  formen parte de la misma clase. Ya que muchas de estas cartas comparten rasgos similares, como la implementación de imagenes y maná. Como es el caso de MonsterCard, SpellCard y TrapCard. 
+
+Además, esta clase se extiende del Jbutton,por lo que todas las cartas que se crean a partir de Card van a ser jButtons, con el propósito de poder implementar el jButton. 
 
 
 ***
